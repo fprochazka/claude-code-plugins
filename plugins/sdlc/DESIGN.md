@@ -72,7 +72,7 @@ The plugin gives each stage of that one task its own skill: `pre-plan` and `brie
 ### mr-open
 
 - The description fits on one screen. The Why goes into the ticket: into the body when the body is empty, as a comment when it already has content. If the ticket is missing the Why, fix the ticket, not the description.
-- The reading guide for the reviewer, the release procedure and the measured results go into separate MR comments, so that each one can be discussed in its own thread. The description links the release comment as must-read.
+- The reading guide for the reviewer, the release procedure and the measured results go into separate standalone MR comments: a plain note on GitLab and an issue comment on GitHub, never a thread that waits to be resolved. Any later change to the MR edits them in place, so they read as if the MR had been opened in its final state. The description links the release comment as must-read.
 - A diagram is the model's call, never forced, and it goes in a comment, not the description.
 - Every comment ends with `<!-- sdlc:mr-open -->`.
 - On GitLab the MR always deletes its source branch on merge, and it squashes on merge only when the branch history cannot be read commit by commit. Both are set explicitly, never left to the project defaults.
@@ -162,6 +162,7 @@ The plugin gives each stage of that one task its own skill: `pre-plan` and `brie
 | 2026-11-11 | `mr-open` sets delete-source-branch and squash-on-merge itself, with squash decided by the history's shape, and takes the title convention from the agent instructions or the base branch commits | The maintainer's own MR script set the first two and derived the title, and the generic skill must not depend on a personal script |
 | 2026-11-17 | `mr-babysit` and `mr-open` apply on GitHub too: the agent does the equivalent operation with `gh` and applies every rule the same way. `gh pr checks --watch` and `gh run watch` take the watchers' place, and the cron covers review comments and a moved base branch | The maintainer: the skills apply to GitHub, with `gh` in place of `glab`. Their rules are about the review loop, not about GitLab |
 | 2026-11-17 | `mr-open` ends by starting `mr-babysit` on the MR it opened, unless the user's request or the arguments say not to. `write-plan` leaves starting it to `mr-open` | The maintainer: "opened MR is by default babysitted, unless stated otherwise". Opening an MR without driving it to green is the exception, so the opt-out is the one that has to be said |
+| 2026-12-21 | The `mr-open` comments are standalone notes, never threads, and every later change to the MR, `mr-babysit` included, edits them in place to the MR's final state instead of posting a new comment or an update section | Reverses "each comment its own thread" from 2026-09-11. The maintainer: the comments "need to be updated in place to a shape how would they look like if the MR was opened after the final state and not iterated on". These comments describe the MR for its reviewer and ask for nothing to be resolved, so a thread only adds something to resolve. A reviewer arriving after several babysit cycles should read the MR's final state, not reconstruct it from a history of updates |
 
 ## How changes are checked
 
