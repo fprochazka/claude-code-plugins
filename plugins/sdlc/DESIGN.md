@@ -173,6 +173,6 @@ sdlc has no eval suite. As of 2026-10-05 the private `claude-code-plugins-evals`
 Until evals exist, behavior changes are checked as follows:
 
 1. Mine real runs from `~/.claude/projects` for the skill's failures and for the user's corrections. Every major `mr-babysit` change started this way (2026-07-05, 2026-07-06, 2026-08-25, 2026-09-22).
-2. Run the changed skill, or the scripts it depends on, against a real MR, read-only where possible. Keep every private identifier (hosts, projects, MR numbers, tickets) out of the repository. The pre-commit hook enforces this.
+2. Run the changed skill, or the scripts it depends on, against a real MR, read-only where possible. Keep every private identifier (hosts, projects, MR numbers, tickets) out of the repository.
 3. Re-read the touched skills for size and for consistency with `code-review:watch`, `teamwork` and `glab`.
 4. Leave the change staged or in a worktree, so the maintainer can review it before anything is pushed.

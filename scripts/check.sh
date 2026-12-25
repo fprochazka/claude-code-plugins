@@ -422,7 +422,7 @@ check_shellcheck() {
       fail shellcheck "$file" "shellcheck reported findings"
       printf '%s\n' "$output"
     fi
-  done < <({ find plugins scripts -name '*.sh' -type f; find scripts/hooks -type f 2>/dev/null; } | sort -u)
+  done < <(find plugins scripts -name '*.sh' -type f | sort)
   finish shellcheck "$before" "$items"
 }
 
